@@ -1,0 +1,44 @@
+version: '3'
+services:
+  postgres:
+    command: postgres -c shared_preload_libraries=pg_stat_statements
+    environment:
+      POSTGRES_DB: nakama
+      POSTGRES_PASSWORD: localpass
+      POSTGRES_USER: nakama
+    expose:
+      - "5432"
+    image: postgres:15
+    volumes:
+      - data:/var/lib/postgresql/data
+
+  nakama:
+    build: .
+    depends_on:
+      - postgres
+    environment:
+      NAKAMA_DATABASE_URL: postgresql://nakama:localpass@postgres:5432/nakama
+    expose:
+      - "7349"
+      - "7350"
+      - "7351"
+    healthcheck:
+      test: ["CMD", "/nakama/nakama", "healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    links:
+      - postgres:db
+    ports:
+      - "7349:7349"
+      - "7350:7350"
+      - "7351:7351"
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./modules:/nakama/data/modules
+      - ./nakama.yml:/nakama/data/nakama.yml
+    entrypoint: /nakama/init.sh
+
+volumes:
+  data:

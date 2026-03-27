@@ -1,0 +1,99 @@
+server:
+  http_port: 7350
+  grpc_port: 7349
+  grpc_max_connection_idle_ms: 60000
+  grpc_max_connection_age_ms: 600000
+  grpc_max_connection_age_grace_ms: 30000
+  grpc_keepalive_time_ms: 10000
+  grpc_keepalive_timeout_ms: 5000
+  grpc_permit_keepalive_without_streams: true
+  grpc_max_concurrent_streams: 0
+  grpc_max_receive_message_length: 16777216
+  max_request_body_bytes: 16777216
+  socket_port: 7351
+  socket_max_message_size_bytes: 16777216
+  socket_read_buffer_bytes: 0
+  socket_write_buffer_bytes: 16777216
+  socket_idle_ms: 60000
+  socket_read_timeout_ms: 10000
+  socket_write_timeout_ms: 10000
+  outgoing_queue_size: 16384
+  ssl_certificate: ""
+  ssl_private_key: ""
+  ssl_bind_port: 7343
+  ssl_max_version: ""
+  ssl_cipher_suites: []
+  autocert_email: ""
+  autocert_url: ""
+  http2_max_ping_strikes: 0
+  uptime_period_sec: 0
+  heartbeat_interval_ms: 5000
+  proc_max_runtime_ms: 3600000
+
+logger:
+  level: "info"
+  stdout: true
+  file: ""
+  rotation_max_size_mb: 100
+  rotation_max_age_days: 7
+  rotation_max_backups: 3
+
+console:
+  port: 7353
+  signing_key: "defaultkey"
+  allow_ip: ["127.0.0.1", "::1"]
+
+database:
+  address:
+    - "nakama:localpass@postgres:5432/nakama"
+  primary_conn:
+    max_open_conns: 25
+    max_idle_conns: 5
+    conn_max_lifetime_ms: 3600000
+    log_query: false
+    log_exec_time_ms: 0
+  replica_conn:
+    max_open_conns: 25
+    max_idle_conns: 5
+    conn_max_lifetime_ms: 3600000
+    log_query: false
+    log_exec_time_ms: 0
+
+leaderboard:
+  blacklist:
+    leaderboards: []
+    deletion_grace_period_sec: 604800
+
+social:
+  steam:
+    public_key: ""
+    redirect_uri: ""
+
+session:
+  refresh_expire_sec: 2592000
+  token_expiry_sec: 7200
+  encryption_key: "defaultencryptionkey"
+  single_socket_session: false
+
+matchmaker:
+  max_tickets: 10000
+  interval_sec: 1
+  join_mark_deadline_sec: 15
+  leave_deadline_sec: 15
+  min_count_multicompleted_percentile: 1
+  max_intervals: 5
+
+match:
+  join_attempt_delay_ms: 100
+  join_attempt_max_retries: 5
+
+runtime:
+  event_queue_size: 65536
+  lua_min_count: 0
+  lua_max_count: 256
+  http_key: "defaulthttpkey"
+  js_entrypoint: ""
+  js_source_dir: "/nakama/data/modules"
+
+tracker:
+  event_queue_size: 65536

@@ -1,0 +1,37 @@
+# Production Docker Compose Override
+# Use with: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+version: '3.8'
+
+services:
+  postgres:
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+    volumes:
+      - postgres_prod_data:/var/lib/postgresql/data
+
+  nakama:
+    restart: always
+    environment:
+      - NAKAMA_SOCKET_PROTOCOL_WS=true
+      - NAKAMA_SOCKET_PROTOCOL_WSS=true
+    labels:
+      - "com.example.description=Tic-Tac-Toe Nakama Server"
+
+  frontend:
+    restart: always
+    environment:
+      - VITE_NAKAMA_HOST=${NAKAMA_HOST:-nakama}
+      - VITE_NAKAMA_PORT=7350
+      - VITE_NAKAMA_USE_SSL=true
+    labels:
+      - "com.example.description=Tic-Tac-Toe Frontend"
+
+volumes:
+  postgres_prod_data:
+    driver: local
+
+networks:
+  tictactoe-network:
+    driver: bridge
